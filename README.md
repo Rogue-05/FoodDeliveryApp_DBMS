@@ -55,22 +55,6 @@ project/
     └── script.js         # JavaScript functionality
 ```
 
-## Documentation
-
-- **PROJECT_REPORT.md** - Complete project report with all deliverables including:
-  - ER Diagram
-  - Relational Schema
-  - DDL Commands
-  - Triggers, Procedures, Functions
-  - Code snippets
-  - SQL queries
-
-- **queries.sql** - Example queries demonstrating:
-  - Nested queries
-  - Join queries
-  - Aggregate queries
-  - Complex business logic queries
-
 ## Usage
 
 - Click on any tab to view different database tables
@@ -95,13 +79,4 @@ project/
 - **Form Validation:** Client-side and database-level validation
 - **Responsive Design:** Works on desktop and mobile devices
 - **Modern UI:** Clean, intuitive interface with status badges
-
-## Report
-
-See **PROJECT_REPORT.md** for complete documentation including:
-- ER Diagram
-- Relational Schema
-- All SQL queries
-- Code snippets
-- Screenshot descriptions
 
