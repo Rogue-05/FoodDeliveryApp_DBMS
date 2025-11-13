@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery App - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍔 Food Delivery App</h1>
+            <p>Database Management Dashboard</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="customers">Customers</button>
+            <button class="tab-btn" data-tab="restaurants">Restaurants</button>
+            <button class="tab-btn" data-tab="menu-items">Menu Items</button>
+            <button class="tab-btn" data-tab="orders">Orders</button>
+            <button class="tab-btn" data-tab="delivery-agents">Delivery Agents</button>
+            <button class="tab-btn" data-tab="payments">Payments</button>
+            <button class="tab-btn" data-tab="reviews">Reviews</button>
+        </nav>
+
+        <div class="content">
+            <div id="customers" class="tab-content active">
+                <div class="section-header">
+                    <h2>Customers</h2>
+                    <button class="btn-add" onclick="toggleForm('customer-form')">+ Add Customer</button>
+                </div>
+                <form id="customer-form" class="data-form" style="display: none;">
+                    <h3>Add New Customer</h3>
+                    <input type="text" name="name" placeholder="Name *" required>
+                    <input type="email" name="email" placeholder="Email">
+                    <input type="tel" name="phoneNumber" placeholder="Phone Number">
+                    <textarea name="address" placeholder="Address"></textarea>
+                    <input type="password" name="password" placeholder="Password *" required>
+                    <textarea name="profileDetails" placeholder="Profile Details"></textarea>
+                    <button type="submit" class="btn-submit">Add Customer</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('customer-form')">Cancel</button>
+                </form>
+                <div class="table-container">
+                    <table id="customers-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="restaurants" class="tab-content">
+                <div class="section-header">
+                    <h2>Restaurants</h2>
+                    <button class="btn-add" onclick="toggleForm('restaurant-form')">+ Add Restaurant</button>
+                </div>
+                <form id="restaurant-form" class="data-form" style="display: none;">
+                    <h3>Add New Restaurant</h3>
+                    <input type="text" name="name" placeholder="Name *" required>
+                    <input type="text" name="location" placeholder="Location">
+                    <input type="text" name="cuisine" placeholder="Cuisine Type">
+                    <input type="text" name="contactInfo" placeholder="Contact Info">
+                    <input type="text" name="loginCredentials" placeholder="Login Credentials">
+                    <button type="submit" class="btn-submit">Add Restaurant</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('restaurant-form')">Cancel</button>
+                </form>
+                <div class="table-container">
+                    <table id="restaurants-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Location</th>
+                                <th>Cuisine</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="menu-items" class="tab-content">
+                <div class="section-header">
+                    <h2>Menu Items</h2>
+                    <button class="btn-add" onclick="toggleForm('menu-item-form')">+ Add Menu Item</button>
+                </div>
+                <form id="menu-item-form" class="data-form" style="display: none;">
+                    <h3>Add New Menu Item</h3>
+                    <input type="text" name="name" placeholder="Item Name *" required>
+                    <textarea name="description" placeholder="Description"></textarea>
+                    <input type="number" step="0.01" name="price" placeholder="Price *" required>
+                    <select name="restaurantId" id="restaurant-select-menu" required>
+                        <option value="">Select Restaurant *</option>
+                    </select>
+                    <label><input type="checkbox" name="availabilityStatus" value="1" checked> Available</label>
+                    <button type="submit" class="btn-submit">Add Menu Item</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('menu-item-form')">Cancel</button>
+                </form>
+                <div class="table-container">
+                    <table id="menu-items-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Price</th>
+                                <th>Available</th>
+                                <th>Restaurant ID</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="orders" class="tab-content">
+                <div class="section-header">
+                    <h2>Orders</h2>
+                    <div>
+                        <button class="btn-add" onclick="toggleForm('order-form')">+ Place Order (Procedure)</button>
+                        <button class="btn-add" onclick="toggleForm('order-details-form')">+ Add Order Item</button>
+                        <button class="btn-add" onclick="toggleForm('update-status-form')">Update Status (Procedure)</button>
+                    </div>
+                </div>
+                <form id="order-form" class="data-form" style="display: none;">
+                    <h3>Place Order (Uses PlaceOrder Procedure)</h3>
+                    <select name="customerId" id="customer-select-order" required>
+                        <option value="">Select Customer *</option>
+                    </select>
+                    <select name="restaurantId" id="restaurant-select-order" required>
+                        <option value="">Select Restaurant *</option>
+                    </select>
+                    <select name="agentId" id="agent-select-order">
+                        <option value="">Select Delivery Agent (Optional)</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Place Order</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('order-form')">Cancel</button>
+                </form>
+                <form id="order-details-form" class="data-form" style="display: none;">
+                    <h3>Add Order Item (Triggers check_order_quantity)</h3>
+                    <input type="number" name="orderId" placeholder="Order ID *" required>
+                    <select name="itemId" id="menu-item-select" required>
+                        <option value="">Select Menu Item *</option>
+                    </select>
+                    <input type="number" name="quantity" placeholder="Quantity *" min="1" required>
+                    <textarea name="specialInstructions" placeholder="Special Instructions"></textarea>
+                    <button type="submit" class="btn-submit">Add Item</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('order-details-form')">Cancel</button>
+                </form>
+                <form id="update-status-form" class="data-form" style="display: none;">
+                    <h3>Update Delivery Status (Uses UpdateDeliveryStatus Procedure)</h3>
+                    <input type="number" name="orderId" placeholder="Order ID *" required>
+                    <select name="status" required>
+                        <option value="">Select Status *</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Update Status</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('update-status-form')">Cancel</button>
+                </form>
+                <div class="table-container">
+                    <table id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date/Time</th>
+                                <th>Customer</th>
+                                <th>Restaurant</th>
+                                <th>Total Amount</th>
+                                <th>Payment Status</th>
+                                <th>Delivery Status</th>
+                                <th>Agent</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="delivery-agents" class="tab-content">
+                <div class="section-header">
+                    <h2>Delivery Agents</h2>
+                    <button class="btn-add" onclick="toggleForm('agent-form')">+ Add Delivery Agent</button>
+                </div>
+                <form id="agent-form" class="data-form" style="display: none;">
+                    <h3>Add New Delivery Agent</h3>
+                    <input type="text" name="name" placeholder="Name *" required>
+                    <input type="tel" name="phoneNumber" placeholder="Phone Number">
+                    <textarea name="address" placeholder="Address"></textarea>
+                    <input type="number" name="supervisorId" placeholder="Supervisor ID (Optional)">
+                    <input type="text" name="loginCredentials" placeholder="Login Credentials">
+                    <button type="submit" class="btn-submit">Add Agent</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('agent-form')">Cancel</button>
+                </form>
+                <div class="table-container">
+                    <table id="delivery-agents-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Supervisor ID</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="payments" class="tab-content">
+                <div class="section-header">
+                    <h2>Payments</h2>
+                    <button class="btn-add" onclick="toggleForm('payment-form')">+ Add Payment</button>
+                    <button class="btn-add" onclick="toggleForm('order-total-form')">Get Order Total (Function)</button>
+                </div>
+                <form id="payment-form" class="data-form" style="display: none;">
+                    <h3>Add Payment (Triggers after_payment_insert)</h3>
+                    <input type="number" name="orderId" placeholder="Order ID *" required>
+                    <select name="paymentMethod" required>
+                        <option value="">Select Payment Method *</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Wallet">Wallet</option>
+                    </select>
+                    <input type="number" step="0.01" name="amount" placeholder="Amount *" required>
+                    <select name="status" required>
+                        <option value="">Select Status *</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Successful">Successful</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                    <button type="submit" class="btn-submit">Add Payment</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('payment-form')">Cancel</button>
+                </form>
+                <form id="order-total-form" class="data-form" style="display: none;">
+                    <h3>Get Order Total (Uses get_order_total Function)</h3>
+                    <input type="number" name="orderId" placeholder="Order ID *" required>
+                    <button type="submit" class="btn-submit">Get Total</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('order-total-form')">Cancel</button>
+                    <div id="order-total-result" class="result-display"></div>
+                </form>
+                <div class="table-container">
+                    <table id="payments-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Order ID</th>
+                                <th>Method</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Transaction Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="reviews" class="tab-content">
+                <div class="section-header">
+                    <h2>Reviews</h2>
+                    <div>
+                        <button class="btn-add" onclick="toggleForm('review-form')">+ Add Review</button>
+                        <button class="btn-add" onclick="toggleForm('restaurant-rating-form')">Get Restaurant Rating (Function)</button>
+                        <button class="btn-add" onclick="toggleForm('customer-orders-form')">Get Customer Orders (Procedure)</button>
+                    </div>
+                </div>
+                <form id="review-form" class="data-form" style="display: none;">
+                    <h3>Add Review</h3>
+                    <select name="customerId" id="customer-select-review" required>
+                        <option value="">Select Customer *</option>
+                    </select>
+                    <select name="restaurantId" id="restaurant-select-review">
+                        <option value="">Select Restaurant (Optional)</option>
+                    </select>
+                    <input type="number" name="itemId" placeholder="Item ID (Optional)">
+                    <input type="number" name="rating" placeholder="Rating (1-5) *" min="1" max="5" required>
+                    <textarea name="comments" placeholder="Comments"></textarea>
+                    <button type="submit" class="btn-submit">Add Review</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('review-form')">Cancel</button>
+                </form>
+                <form id="restaurant-rating-form" class="data-form" style="display: none;">
+                    <h3>Get Restaurant Rating (Uses get_restaurant_rating Function)</h3>
+                    <input type="number" name="restaurantId" placeholder="Restaurant ID *" required>
+                    <button type="submit" class="btn-submit">Get Rating</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('restaurant-rating-form')">Cancel</button>
+                    <div id="restaurant-rating-result" class="result-display"></div>
+                </form>
+                <form id="customer-orders-form" class="data-form" style="display: none;">
+                    <h3>Get Customer Orders (Uses GetCustomerOrders Procedure)</h3>
+                    <input type="number" name="customerId" placeholder="Customer ID *" required>
+                    <button type="submit" class="btn-submit">Get Orders</button>
+                    <button type="button" class="btn-cancel" onclick="toggleForm('customer-orders-form')">Cancel</button>
+                    <div id="customer-orders-result" class="result-display"></div>
+                </form>
+                <div class="table-container">
+                    <table id="reviews-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Rating</th>
+                                <th>Comments</th>
+                                <th>Customer ID</th>
+                                <th>Restaurant ID</th>
+                                <th>Item ID</th>
+                                <th>Review Date</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
